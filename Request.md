@@ -30,3 +30,12 @@ Parses url query params into a dictionary.
 request.url //=> /foo/bar?a=1&b=2
 request.query //=> ["a": "1", "b": "2"]
 ```
+
+#### request.querystring: String
+
+Unparsed url query params (without the `?`).
+
+``` swift
+request.querystring //=> a=1&b=2
+request.query //=> ["a": "1", "b": "2"]
+```
