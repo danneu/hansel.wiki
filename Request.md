@@ -22,7 +22,7 @@ request.url //=> /foo/bar?q=1
 request.path //=> /foo/bar
 ```
 
-### request.query: [String: String]
+#### request.query: [String: String]
 
 Parses url query params into a dictionary.
 
