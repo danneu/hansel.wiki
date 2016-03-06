@@ -3,9 +3,9 @@
 
 #### request.href: String
 
-The full request url including `protocol`, `host`, and `url`.
+The full request url, `host` + `url`. (TODO: Prefix with scheme `http://`/`https://`)
 
-`request.href //=> http://example.com/foo/bar?q=1`
+`request.href //=> example.com/foo/bar?q=1`
 
 #### request.url: String
 
@@ -20,4 +20,13 @@ The resource path without the query params.
 ``` swift
 request.url //=> /foo/bar?q=1
 request.path //=> /foo/bar
+```
+
+### request.query: [String: String]
+
+Parses url query params into a dictionary.
+
+``` swift
+request.url //=> /foo/bar?a=1&b=2
+request.query //=> ["a": "1", "b": "2"]
 ```
