@@ -65,3 +65,7 @@ content-length: 9
   "sum": 6
 }
 ```
+
+[elm]: http://elm-lang.org/
+[evancz]: https://github.com/evancz
+[jay]: https://github.com/czechboy0/Jay
