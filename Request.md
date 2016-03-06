@@ -13,7 +13,7 @@ The path + query params after the host.
 
 `request.url //=> /foo/bar?q=1`
 
-#### request.path
+#### request.path: String
 
 The resource path without the query params.
 
