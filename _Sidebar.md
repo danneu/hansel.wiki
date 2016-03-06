@@ -8,4 +8,5 @@
 ##### :books: Guide
 
 - [Request & Response](https://github.com/danneu/hansel/wiki/Request-and-Response)
+    - [Request](https://github.com/danneu/hansel/wiki/Request)
 - [JSON Decoder](https://github.com/danneu/hansel/wiki/JSON-Decoder)
