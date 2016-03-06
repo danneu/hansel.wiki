@@ -1,5 +1,5 @@
 
-## URL
+## Read URL parts
 
 #### request.href: String
 
@@ -39,3 +39,11 @@ Unparsed url query params (without the `?`).
 request.querystring //=> a=1&b=2
 request.query //=> ["a": "1", "b": "2"]
 ```
+
+## Update request
+
+#### request.setMethod(Method) -> Request
+
+Changes the method ("GET", "POST", etc.) of the request.
+
+`request.setMethod(.Get).setMethod(.Head).method //=> .Head`
