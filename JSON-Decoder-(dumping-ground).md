@@ -66,6 +66,41 @@ content-length: 9
 }
 ```
 
+For a more complex example, this handler parses an array of objects from
+the request body into `[Shape]`, using the `"tag"` field of each object
+to determine the decoder to use.
+
+``` swift
+// example request payload: [
+//   {"tag": "circle", "radius": 1},
+//   {"tag": "rectangle", "width": 8, "height": 2},
+//   {"tag": "circle", "radius": 7}
+// ]
+
+enum Shape {
+  case Rectangle (Double, Double)
+  case Circle (Double)
+}
+
+let tagToShape = { tag in 
+  switch tag {
+  case "rectangle":
+    return JD.object2({ .Rectangle($0, $1) },
+      "width" => JD.double,
+      "height" => JD.double)
+  case "circle":
+    return JD.object1({ .Circle($0) }, "radius" => JD.double)
+  }
+}
+
+let handler: Handler = { request in
+  let decoder = JD.andThen("tag" => JD.string, tagToShape)
+  let shape = try request.json(decoder)
+
+}
+```
+
+
 [elm]: http://elm-lang.org/
 [evancz]: https://github.com/evancz
 [jay]: https://github.com/czechboy0/Jay
